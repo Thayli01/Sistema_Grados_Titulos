@@ -14,7 +14,7 @@ class ResultadoSustentacion(Enum):
     APROBADO_CON_EXCELENCIA = "aprobado con excelencia"
 
 
-def _validar_nota(nota) -> None:
+def validar_nota(nota) -> None:
     # bool es un tipo de int en Python (True == 1), por eso se excluye aparte.
     if not isinstance(nota, int) or isinstance(nota, bool):
         raise ReglaDeNegocioError(f"La nota debe ser un entero, se recibió {nota!r}.")
@@ -29,7 +29,7 @@ def calcular_nota_final(notas) -> int:
     if not notas:
         raise ReglaDeNegocioError("No hay notas para calcular la nota final.")
     for nota in notas:
-        _validar_nota(nota)
+        validar_nota(nota)
 
     suma, cantidad = sum(notas), len(notas)
     # Art. 42: el promedio se redondea, y una fracción de 0,5 o más sube.
@@ -39,7 +39,7 @@ def calcular_nota_final(notas) -> int:
 
 
 def resultado_de(nota_final: int) -> ResultadoSustentacion:
-    _validar_nota(nota_final)
+    validar_nota(nota_final)
     if nota_final <= 10:
         return ResultadoSustentacion.DESAPROBADO
     if nota_final <= 16:
